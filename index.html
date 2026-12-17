@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Сайт-визитка студента ГУАП группы 4617 Ерофеева Ильи Витальевича — прикладная информатика, ИИ и наука о данных, Санкт-Петербург.">
+  <title>Ерофеев Илья — студент ГУАП, группа 4617</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.12);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .logo:hover {
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav a {
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 110px 0 90px;
+      text-align: center;
+      scroll-margin-top: 90px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-bottom: 22px;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn:hover {
+      background: #fb8b3c;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.35);
+    }
+
+    /* ---------- Sections ---------- */
+    .section {
+      padding: 64px 0;
+      scroll-margin-top: 90px;
+    }
+
+    h2 {
+      position: relative;
+      font-size: 1.7rem;
+      margin-bottom: 30px;
+      padding-bottom: 12px;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 56px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(249, 115, 22, 0.45);
+      box-shadow: var(--shadow);
+    }
+
+    .card p,
+    .card li {
+      color: var(--text-soft);
+    }
+
+    .card ul {
+      padding-left: 18px;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose p {
+      color: var(--text-soft);
+    }
+
+    .prose p + p {
+      margin-top: 16px;
+    }
+
+    .prose ul {
+      margin-top: 12px;
+    }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-info > div {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-info > div:first-child {
+      padding-top: 0;
+    }
+
+    .about-info > div:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .about-info dt {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .about-info dd {
+      font-weight: 500;
+    }
+
+    .profile-photo {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* ---------- Plans & Skills ---------- */
+    .cards-grid,
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skills-grid {
+      margin-bottom: 26px;
+    }
+
+    .chips {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-left: 0 !important;
+    }
+
+    .chips li {
+      margin-bottom: 0 !important;
+      padding: 8px 16px;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent) !important;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .chips li:hover {
+      transform: translateY(-2px);
+      background: rgba(249, 115, 22, 0.2);
+    }
+
+    /* ---------- Contacts ---------- */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .contact-links p {
+      margin-bottom: 10px;
+    }
+
+    .contact-links a:hover {
+      color: #fb8b3c;
+    }
+
+    .qr-block {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .qr-block p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .qr-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .form-placeholder {
+      min-height: 220px;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.4);
+      transition: border-color 0.25s ease;
+    }
+
+    .form-placeholder:hover {
+      border-color: rgba(249, 115, 22, 0.5);
+    }
+
+    /* ---------- Форма обратной связи ---------- */
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-field label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-submit {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .form-error {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-size: 0.9rem;
+    }
+
+    .form-error.is-success {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      margin-top: 40px;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-contacts p + p {
+      margin-top: 4px;
+    }
+
+    .social {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social a {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .social a:hover {
+      color: var(--accent);
+    }
+
+    /* ---------- Адаптивность ---------- */
+    @media (max-width: 768px) {
+      .site-header {
+        position: static;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .nav {
+        flex-direction: column;
+        width: 100%;
+        gap: 2px;
+      }
+
+      .nav a {
+        padding: 8px 10px;
+      }
+
+      .hero,
+      .section {
+        scroll-margin-top: 20px;
+      }
+
+      .hero {
+        padding: 70px 0 56px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .about-grid,
+      .cards-grid,
+      .skills-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero {
+        padding: 56px 0 44px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+
+      .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .about-info > div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#hero">Илья Ерофеев</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about">Обо мне</a>
+        <a href="#program">Программа</a>
+        <a href="#why">Почему</a>
+        <a href="#skills">Навыки</a>
+        <a href="#achievements">Достижения</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="hero" class="hero">
+      <div class="container">
+        <p class="hero-badge">ГУАП · Санкт-Петербург · 2026</p>
+        <h1>Ерофеев Илья Витальевич</h1>
+        <p class="hero-subtitle">Студент группы 4617 ГУАП · Прикладная информатика · ИИ и наука о данных</p>
+        <a class="btn" href="#contacts">Связаться</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>Обо мне</h2>
+        <div class="about-grid">
+          <dl class="about-info card">
+            <div>
+              <dt>ФИО</dt>
+              <dd>Ерофеев Илья Витальевич</dd>
+            </div>
+            <div>
+              <dt>Группа</dt>
+              <dd>4617</dd>
+            </div>
+            <div>
+              <dt>Вуз</dt>
+              <dd>ГУАП — Санкт-Петербургский государственный университет аэрокосмического приборостроения</dd>
+            </div>
+            <div>
+              <dt>Направление</dt>
+              <dd>09.03.03 «Прикладная информатика»</dd>
+            </div>
+            <div>
+              <dt>Программа</dt>
+              <dd>«Прикладной искусственный интеллект и наука о данных»</dd>
+            </div>
+            <div>
+              <dt>Город</dt>
+              <dd>Санкт-Петербург</dd>
+            </div>
+          </dl>
+          <img src="images/photo.jpg" alt="Фото автора" class="profile-photo">
+        </div>
+      </div>
+    </section>
+
+    <section id="program" class="section">
+      <div class="container">
+        <h2>Образовательная программа</h2>
+        <div class="card prose">
+          <p>
+            Я понимаю программу «Прикладной искусственный интеллект и наука о данных» как подготовку
+            специалистов, которые умеют превращать данные в работающие интеллектуальные системы:
+            обучать модели машинного обучения, анализировать и обрабатывать данные, проектировать
+            сервисы на их основе. Особенно интересные мне направления — нейронные сети, обработка
+            естественного языка (NLP) и компьютерное зрение.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="section">
+      <div class="container">
+        <h2>Почему я выбрал эту программу</h2>
+        <div class="card prose">
+          <p>
+            Я выбрал программу «Прикладной искусственный интеллект и наука о данных» в ГУАП, потому что
+            давно интересуюсь искусственным интеллектом и вижу, как быстро он меняет индустрию. Она даёт
+            сильную математическую и инженерную базу, открывает перспективы в одной из самых востребованных
+            профессий и позволяет работать с реальными данными — от исследования и экспериментов до
+            внедрения готовых решений.
+          </p>
+          <p>
+            Мне важно не просто изучать теорию, а применять её на практике: решать задачи на реальных
+            данных, разбираться в устройстве моделей машинного обучения и понимать, как доводить их до
+            готового продукта. Именно сочетание интереса к ИИ, аналитики и программирования стало
+            решающим при выборе этого направления.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="section">
+      <div class="container">
+        <h2>Профессиональные планы</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Кем хочу стать</h3>
+            <p>
+              Data Scientist или ML-инженером — специалистом, который проектирует
+              интеллектуальные системы и доводит их до реальных пользователей и продуктов.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Какие задачи решать</h3>
+            <ul>
+              <li>Построение и обучение моделей машинного обучения</li>
+              <li>Анализ данных и поиск закономерностей</li>
+              <li>Внедрение моделей в продакшн и сопровождение</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Цели на ближайшие годы</h3>
+            <ul>
+              <li>Пройти стажировку в IT-компании</li>
+              <li>Участвовать в хакатонах и соревнованиях</li>
+              <li>Углубить знания в ML: математика, фреймворки, практика</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Навыки и интересы</h2>
+        <div class="skills-grid">
+          <div class="card">
+            <h3>Языки и инструменты</h3>
+            <ul class="chips">
+              <li>Python</li>
+              <li>JavaScript</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Git</li>
+              <li>Docker</li>
+              <li>Postman</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Учебные проекты</h3>
+            <ul>
+              <li>Сайт-визитка на чистом HTML и CSS</li>
+              <li>Консольные приложения на Python</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Опыт до поступления</h3>
+            <ul>
+              <li>Самостоятельное изучение Python и основ веб-разработки</li>
+              <li>Прохождение вводных онлайн-курсов по программированию</li>
+              <li>Участие в школьных проектах с элементами информатики</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Интересы и чему хочу научиться</h3>
+            <ul>
+              <li>Машинное обучение и анализ данных</li>
+              <li>Нейронные сети, NLP и компьютерное зрение</li>
+              <li>Фреймворки Python для машинного обучения</li>
+              <li>Разработка и внедрение моделей в реальные сервисы</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="container">
+        <h2>Индивидуальные достижения</h2>
+        <div class="card prose">
+          <p>
+            Профильных достижений пока нет — я только начинаю свой путь в IT. При этом я понимаю,
+            что достижения складываются из регулярного участия в профильных мероприятиях, поэтому
+            планирую активно развиваться в этом направлении.
+          </p>
+          <p>Что я планирую в будущем:</p>
+          <ul>
+            <li>участие в олимпиадах и конкурсах по программированию и анализу данных;</li>
+            <li>участие в хакатонах и IT-соревнованиях, в том числе в командах;</li>
+            <li>воркшопы, мастер-классы и образовательные интенсивы по искусственному интеллекту;</li>
+            <li>профильные онлайн-курсы и получение сертификатов;</li>
+            <li>подготовка первых учебных и командных проектов для портфолио.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="section">
+      <div class="container">
+        <h2>Контакты</h2>
+        <div class="contacts-grid">
+          <div class="card contact-links">
+            <h3>Связаться напрямую</h3>
+            <p>Email: <a href="mailto:ilya.erofeev@example.com">ilya.erofeev@example.com</a></p>
+            <p>Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+          </div>
+          <div class="card">
+            <h3>Форма обратной связи</h3>
+            <form id="contact-form" novalidate>
+              <div class="form-field">
+                <label for="name">Имя</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+              <div class="form-field">
+                <label for="message">Сообщение</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+              </div>
+              <button type="submit" class="btn form-submit">Отправить</button>
+              <p id="form-error" class="form-error" hidden></p>
+            </form>
+            <div class="qr-block">
+              <img src="images/qr-code(1).png" alt="QR-код для перехода на сайт" class="qr-img">
+              <p>Наведи камеру, чтобы открыть сайт</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-contacts">
+        <p>© 2026 Ерофеев Илья Витальевич</p>
+        <p>ГУАП · группа 4617 · Прикладная информатика</p>
+        <p>
+          <a href="mailto:ilya@example.com">ilya@example.com</a>
+          ·
+          <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+        </p>
+      </div>
+      <nav class="social" aria-label="Социальные сети">
+        <a href="https://vk.com/" target="_blank" rel="noopener">VK</a>
+        <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+
+      var email = document.getElementById('email');
+      var message = document.getElementById('form-error');
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var value = email.value.trim();
+        var atIndex = value.indexOf('@');
+        var hasDotAfterAt = atIndex > 0 && value.indexOf('.', atIndex + 1) > atIndex + 1;
+
+        if (!hasDotAfterAt) {
+          message.textContent = 'Введите корректный email';
+          message.classList.remove('is-success');
+          message.hidden = false;
+          email.focus();
+          return;
+        }
+
+        message.textContent = 'Сообщение отправлено';
+        message.classList.add('is-success');
+        message.hidden = false;
+        form.reset();
+      });
+    })();
+  </script>
+
+</body>
+</html>
